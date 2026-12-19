@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 from pathlib import Path
 
@@ -10,7 +11,33 @@ import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
 
+parser = argparse.ArgumentParser(
+    description="Generate Figure 4 from saved research outputs"
+)
+parser.add_argument(
+    "--figure-only",
+    action="store_true",
+    help=(
+        "Write only the final Figure 4 SVG, PDF and PNG; "
+        "leave components and audit files unchanged"
+    ),
+)
+parser.add_argument(
+    "--preview-dir",
+    type=Path,
+    help=(
+        "With --figure-only, write a preview outside the repository "
+        "without changing publication figures"
+    ),
+)
+args = parser.parse_args()
+
 ROOT = Path(__file__).resolve().parents[2]
+if args.preview_dir is not None:
+    if not args.figure_only:
+        parser.error("--preview-dir requires --figure-only")
+    if args.preview_dir.resolve().is_relative_to(ROOT.resolve()):
+        parser.error("Preview directory must be outside the repository")
 
 DATA = ROOT / "data/interim/matched_homologue_model_analysis"
 METRICS = DATA / "matched_homologue_model_metrics.csv"
@@ -21,9 +48,13 @@ COMPONENTS = ROOT / "figures/components/figure_4"
 MAIN = ROOT / "figures/main"
 AUDITS = ROOT / "audits"
 
-COMPONENTS.mkdir(parents=True, exist_ok=True)
-MAIN.mkdir(parents=True, exist_ok=True)
-AUDITS.mkdir(parents=True, exist_ok=True)
+if not args.figure_only:
+    COMPONENTS.mkdir(parents=True, exist_ok=True)
+    AUDITS.mkdir(parents=True, exist_ok=True)
+if args.preview_dir is None:
+    MAIN.mkdir(parents=True, exist_ok=True)
+else:
+    args.preview_dir.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------------
 # Figure dimensions and typography
@@ -685,48 +716,49 @@ def draw_panel_d(axes: tuple[plt.Axes, plt.Axes]) -> pd.DataFrame:
 # Component generation
 # ---------------------------------------------------------------------
 
-fig_a, ax_a = plt.subplots(figsize=(3.55, 2.65))
-values_a = draw_panel_a(ax_a)
-fig_a.tight_layout()
-save_component(fig_a, "A_cross_homologue_direction")
-plt.close(fig_a)
+if not args.figure_only:
+    fig_a, ax_a = plt.subplots(figsize=(3.55, 2.65))
+    values_a = draw_panel_a(ax_a)
+    fig_a.tight_layout()
+    save_component(fig_a, "A_cross_homologue_direction")
+    plt.close(fig_a)
 
-fig_b, ax_b = plt.subplots(figsize=(3.55, 2.65))
-values_b = draw_difference_panel(ax_b, "spearman", "B")
-fig_b.tight_layout()
-save_component(fig_b, "B_rank_difference_vs_experimental_reference")
-plt.close(fig_b)
+    fig_b, ax_b = plt.subplots(figsize=(3.55, 2.65))
+    values_b = draw_difference_panel(ax_b, "spearman", "B")
+    fig_b.tight_layout()
+    save_component(fig_b, "B_rank_difference_vs_experimental_reference")
+    plt.close(fig_b)
 
-fig_c, ax_c = plt.subplots(figsize=(3.55, 2.65))
-values_c = draw_difference_panel(ax_c, "mae", "C")
-fig_c.tight_layout()
-save_component(fig_c, "C_mae_difference_vs_experimental_reference")
-plt.close(fig_c)
+    fig_c, ax_c = plt.subplots(figsize=(3.55, 2.65))
+    values_c = draw_difference_panel(ax_c, "mae", "C")
+    fig_c.tight_layout()
+    save_component(fig_c, "C_mae_difference_vs_experimental_reference")
+    plt.close(fig_c)
 
-fig_d, axes_d = plt.subplots(1, 2, figsize=(7.7, 3.55), sharex=True, sharey=True)
-values_d = draw_panel_d(tuple(axes_d))
-fig_d.legend(
-    handles=[
-        Line2D(
-            [0],
-            [0],
-            marker="o",
-            color="none",
-            markerfacecolor=DIRECTION_STYLE[d]["color"],
-            markeredgecolor="none",
-            markersize=4,
-            label=DIRECTION_STYLE[d]["label"],
-        )
-        for d in DIRECTION_STYLE
-    ],
-    loc="upper center",
-    ncol=2,
-    frameon=False,
-    fontsize=7,
-)
-fig_d.subplots_adjust(left=0.12, right=0.985, bottom=0.19, top=0.78, wspace=0.27)
-save_component(fig_d, "D_direct_vs_model_absolute_error")
-plt.close(fig_d)
+    fig_d, axes_d = plt.subplots(1, 2, figsize=(7.7, 3.55), sharex=True, sharey=True)
+    values_d = draw_panel_d(tuple(axes_d))
+    fig_d.legend(
+        handles=[
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="none",
+                markerfacecolor=DIRECTION_STYLE[d]["color"],
+                markeredgecolor="none",
+                markersize=4,
+                label=DIRECTION_STYLE[d]["label"],
+            )
+            for d in DIRECTION_STYLE
+        ],
+        loc="upper center",
+        ncol=2,
+        frameon=False,
+        fontsize=7,
+    )
+    fig_d.subplots_adjust(left=0.12, right=0.985, bottom=0.19, top=0.78, wspace=0.27)
+    save_component(fig_d, "D_direct_vs_model_absolute_error")
+    plt.close(fig_d)
 
 # ---------------------------------------------------------------------
 # Final composite
@@ -744,11 +776,11 @@ gs = fig.add_gridspec(
     3,
     height_ratios=[1.0, 1.05],
     width_ratios=[1.15, 1.0, 1.0],
-    left=0.12,
+    left=0.16,
     right=0.985,
     bottom=0.09,
     top=0.965,
-    wspace=0.48,
+    wspace=0.68,
     hspace=0.42,
 )
 
@@ -764,13 +796,9 @@ final_b = draw_difference_panel(ax_b, "spearman", "B")
 final_c = draw_difference_panel(ax_c, "mae", "C")
 final_d = draw_panel_d((ax_d_left, ax_d_right))
 
-# B/C share the model labels conceptually. Remove duplicate y labels
-# from C while keeping B readable.
-ax_c.set_yticklabels([])
-ax_c.tick_params(axis="y", length=0)
-
-# Panel B is narrower than the component version; slightly tighten labels.
+# Every panel reports model names so its estimates can be read independently.
 ax_b.tick_params(axis="y", pad=2)
+ax_c.tick_params(axis="y", pad=2)
 
 # ---------------------------------------------------------------------
 # Plotted-values audit
@@ -782,15 +810,17 @@ plotted = pd.concat(
 )
 
 plotted_path = AUDITS / "figure_4_plotted_values.csv"
-plotted.to_csv(plotted_path, index=False)
+if not args.figure_only:
+    plotted.to_csv(plotted_path, index=False)
 
 # ---------------------------------------------------------------------
 # Save final files
 # ---------------------------------------------------------------------
 
-svg_path = MAIN / "figure_4_cross_protein_prediction.svg"
-pdf_path = MAIN / "figure_4_cross_protein_prediction.pdf"
-png_path = MAIN / "figure_4_cross_protein_prediction.png"
+destination = MAIN if args.preview_dir is None else args.preview_dir
+svg_path = destination / "figure_4_cross_protein_prediction.svg"
+pdf_path = destination / "figure_4_cross_protein_prediction.pdf"
+png_path = destination / "figure_4_cross_protein_prediction.png"
 
 fig.savefig(svg_path)
 fig.savefig(pdf_path)
@@ -871,13 +901,16 @@ ap(f"plotted values: {plotted_path.relative_to(ROOT)}")
 ap()
 ap("FILES")
 for output in [svg_path, pdf_path, png_path]:
-    ap(f"{output.relative_to(ROOT)} | {output.stat().st_size:,} bytes")
+    if not args.figure_only:
+        ap(f"{output.relative_to(ROOT)} | {output.stat().st_size:,} bytes")
 
-audit_path = AUDITS / "figure_4_generation_audit.txt"
-audit_path.write_text("\n".join(audit) + "\n", encoding="utf-8")
+if not args.figure_only:
+    audit_path = AUDITS / "figure_4_generation_audit.txt"
+    audit_path.write_text("\n".join(audit) + "\n", encoding="utf-8")
 
 print(f"WROTE {svg_path}")
 print(f"WROTE {pdf_path}")
 print(f"WROTE {png_path}")
-print(f"WROTE {plotted_path}")
-print(f"WROTE {audit_path}")
+if not args.figure_only:
+    print(f"WROTE {plotted_path}")
+    print(f"WROTE {audit_path}")

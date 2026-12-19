@@ -55,7 +55,7 @@ The target protein sequence or structure may be supplied during inference when r
 
 `score_original` retains the experimental value reported by the source study.
 
-The primary DMS regression target is `score_analysis`. It applies the lower measurement limit associated with each assay. The current DMS datasets use a lower limit of -4, and values above that limit remain unchanged.
+The reanalysis applies a common lower bound of −4 to `score_analysis` across the three datasets, following the individual-mutation comparison in [Chen et al. (2024)](https://doi.org/10.1038/s41467-024-52614-w). This convention leaves higher values unchanged. It does not establish a common assay detection limit or identify complete loss of activity.
 
 Scores are not normalised, rescaled, or harmonised across studies or experimental conditions.
 
@@ -63,7 +63,7 @@ For the matched NDM-1/VIM-2 ampicillin transfer analysis, each protein retains i
 
 Spearman correlation is the primary transfer metric. Pearson correlation, MAE, and RMSE provide additional descriptions of prediction agreement.
 
-Raw unfloored scores may be examined in sensitivity analyses.
+Supplementary Figure S8 compares the original and bounded scores for the same 1,513 pairs (Spearman correlations 0.707 and 0.663). Restriction to 478 pairs above the bound in both proteins changes the population from 81 to 63 positions (correlation 0.310). Exchanging the two proteins leaves each correlation unchanged.
 
 EC50 measurements and control variants are not included in the primary missense DMS regression target.
 

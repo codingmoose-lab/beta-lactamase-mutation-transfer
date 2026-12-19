@@ -2,7 +2,7 @@
 
 The original source code in this repository is licensed under the MIT License (see `LICENSE`). Third-party libraries and programs remain under their own licenses.
 
-Independently authored figures and independently owned research outputs may be released under Creative Commons Attribution 4.0 International (CC BY 4.0), subject to approval by both authors and confirmation that no third-party restrictions apply. The MIT software license does not grant rights to third-party measurements, structures, figures, or articles.
+Independently authored figures and independently owned research outputs may be released under Creative Commons Attribution 4.0 International (CC BY 4.0), subject to approval by the relevant rights holders and confirmation that no third-party restrictions apply. The MIT software license does not grant rights to third-party measurements, structures, figures, or articles.
 
 The source measurements published by Chen and colleagues in 2020, 2022, and 2024 should be retrieved from their original publications and cited. Downloaded workbooks, supplementary materials, publisher PDFs, and other third-party files are excluded from the public source-code repository. Redistribution of source data or data reconstructed from restricted supplementary files requires a separate rights check.
 

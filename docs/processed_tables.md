@@ -25,7 +25,7 @@ The script writes the following files to `data/processed/`:
 
 The experimental value reported by the source study is retained in `score_original`.
 
-For DMS regression, `score_analysis` applies the lower measurement limit associated with the corresponding assay. Values above that limit are unchanged.
+The reanalysis applies a common lower bound of −4 to `score_analysis` across the three datasets, following the individual-mutation comparison in [Chen et al. (2024)](https://doi.org/10.1038/s41467-024-52614-w). This convention leaves higher values unchanged. It does not establish a common assay detection limit or identify complete loss of activity.
 
 Scores are not standardised, rescaled, averaged, or imputed across antibiotics, concentrations, temperatures, or studies. Each observation retains its assay identity and experimental condition.
 
