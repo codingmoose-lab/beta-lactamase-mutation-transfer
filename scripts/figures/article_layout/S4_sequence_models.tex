@@ -1,0 +1,26 @@
+\input{style}
+\definecolor{gold}{HTML}{B18221}
+\definecolor{coral}{HTML}{DF8058}
+\definecolor{rust}{HTML}{9A3E35}
+\begin{tikzpicture}[x=1bp,y=-1bp]
+\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[trim=0 81.7bp 711bp 0,clip]{S4_sequence_model_comparison.pdf}};
+\node[anchor=north west,inner sep=0] at (380,0) {\includegraphics[trim=380bp 81.7bp 335bp 0,clip]{S4_sequence_model_comparison.pdf}};
+\foreach \m in {0,375.6}{
+ \draw[black,line width=.8bp] (50.45+\m,212.574)--(382+\m,212.574);
+ \foreach \a/\n in {84/{NDM-1\\positions},149/{VIM-2 2020\\positions},214/{VIM-2 2022\\mutations},279/{NDM-1 to\\VIM-2},344/{VIM-2 to\\NDM-1}}{
+  \draw[light,thin] (\a+\m,24)--(\a+\m,212);
+  \node[anchor=north,align=center] at (\a+\m,219) {\n};
+ }}
+\newcommand{\dotsat}[3]{\foreach \y in {#3}{\fill[#2] (#1,\y) circle(2.45bp);}}
+\dotsat{84}{lake}{151.379,145.125,203.996,165.980,138.195,163.004}
+\dotsat{149}{gold}{113.762,179.281,173.273,132.578,105.562,135.504}
+\dotsat{214}{rust}{39.727,39.148,38.234,50.344,32.441,39.641}
+\dotsat{279}{clay}{95.324,95.324}
+\dotsat{344}{coral}{124.008,124.008}
+\dotsat{459.6}{lake}{68.215,65.305,32.441,52.480,63.969,56.547}
+\dotsat{524.6}{gold}{147.363,167.781,203.996,153.219,174.883,169.309}
+\dotsat{589.6}{rust}{167.465,165.785,168.625,161.254,165.930,165.812}
+\dotsat{654.6}{clay}{90.195,90.195}
+\dotsat{719.6}{coral}{71.918,71.918}
+\end{tikzpicture}
+\end{document}

@@ -1,6 +1,6 @@
 # Publication figure sources
 
-The figure-generation scripts are listed below. The final PDFs in `figures/main/` and `figures/supplementary/` are the versions selected for publication. Some figures received manual editing in Inkscape; rerunning Python scripts alone may not reproduce those PDFs exactly.
+The [article figure index](../../figures/article/INDEX.csv) identifies the six main and 12 supplementary PDFs in `figures/article/`. Run `python3 scripts/figures/article_figures.py` from the project root to check their file hashes. The table below uses the earlier numbering. Some earlier PDFs were edited in Inkscape, so rerunning the original scripts may produce different files.
 
 | Figure | Source code |
 | --- | --- |

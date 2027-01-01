@@ -1,0 +1,18 @@
+\input{style}
+\begin{tikzpicture}[x=1bp,y=1bp]
+\foreach \v in {0,1,...,8}{
+ \draw[light] (152+\v*33,6)--(152+\v*33,113);
+ \node[below] at (152+\v*33,5) {\small0.\v};
+}
+\node[font=\bfseries] at (284,-25) {Spearman correlation};
+\foreach \y/\r/\n/\k/\c in {95/0.707/Original scores/1513/lake,59/0.663/Bounded scores/1513/lake,23/0.310/Both above the bound/478/clay}{
+ \node[anchor=east] at (144,\y) {\n};
+ \node[anchor=east] at (494,\y) {\k};
+ \fill[\c] (152+330*\r,\y) circle(4bp);
+ \node[anchor=west,font=\bfseries,text=\c] at (159+330*\r,\y) {\r};
+}
+\node[anchor=east,font=\bfseries] at (144,130) {Score selection};
+\node[anchor=east,font=\bfseries] at (494,130) {Pairs};
+\draw[ink] (5,118)--(496,118);
+\end{tikzpicture}
+\end{document}

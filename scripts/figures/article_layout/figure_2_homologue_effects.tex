@@ -1,0 +1,19 @@
+\input{style}
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=0pt,outer sep=0pt,anchor=north west}]
+\node at (0,0) {\includegraphics[width=249bp]{A_equivalent_substitution_effects.pdf}};
+\node at (262,-3) {\pan{B}\quad\textbf{Scores at the lower bound}};
+\node at (261,-22) {\small\setlength{\tabcolsep}{6pt}\begin{tabular*}{233bp}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Scores equal to $-4$ & Pairs & Share\\
+\midrule
+Both & 729 & 48.2\%\\
+One & 306 & 20.2\%\\
+Neither & 478 & 31.6\%\\
+\bottomrule\end{tabular*}};
+\node at (262,-96) {\pan{C}\quad\textbf{Differences by position}};
+\node at (249,-112) {\includegraphics[trim=0 0 0 13bp,clip,width=240bp]{D_position_level_difference.pdf}};
+\draw[light] (2,-283)--(492,-283);
+\node at (4,-296) {\small\textbf{Bounded scores}\quad $\rho=0.663$\quad 1,513 pairs, 81 positions};
+\node at (260,-296) {\small\textbf{Both above $-4$}\quad $\rho=0.310$\quad 478 pairs, 63 positions};
+\end{tikzpicture}
+\end{document}

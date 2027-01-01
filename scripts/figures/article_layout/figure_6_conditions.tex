@@ -1,0 +1,19 @@
+\input{style}
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={inner sep=0pt,outer sep=0pt,anchor=north west}]
+\node at (2,0) {\pan{A}\quad\textbf{Mean absolute error for the held-out antibiotic or temperature}};
+\node at (4,-21) {\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.17}\begin{tabular*}{486bp}{@{}l@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Antibiotic} & \multicolumn{2}{c}{Temperature}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Method & Ampicillin & Cefotaxime & Meropenem & 25 to 37$^\circ$C & 37 to 25$^\circ$C\\
+\midrule
+Experimental reference & 0.37 & 0.33 & 0.27 & 0.36 & 0.36\\
+ESM-C & 0.76 & 0.68 & 0.66 & 0.91 & 0.88\\
+ESM-2 & 0.78 & 0.69 & 0.66 & 0.87 & 0.89\\
+Structure descriptors & 1.01 & 0.94 & 0.92 & 0.97 & 1.00\\
+\bottomrule
+\end{tabular*}};
+\node at (2,-133) {\pan{B}\quad\textbf{Mean absolute error across held-out ampicillin concentrations}};
+\node at (0,-155) {\includegraphics[width=494bp,trim=0 0 0 9.2bp,clip]{C_concentration_transfer.pdf}};
+\end{tikzpicture}
+\end{document}
