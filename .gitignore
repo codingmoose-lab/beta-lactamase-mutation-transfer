@@ -51,3 +51,9 @@ figures/**/*.zip
 repository.zip
 figures/generation_report.json
 figures/article/
+*.tex
+*.cls
+*.bst
+*.bbl
+tex/
+reference.bib

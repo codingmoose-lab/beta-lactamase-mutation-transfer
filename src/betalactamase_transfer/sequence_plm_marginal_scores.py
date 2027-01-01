@@ -37,6 +37,8 @@ from .source_full_position_baselines import (
 
 MODEL_ID = "facebook/esm2_t33_650M_UR50D"
 REVISION = "08e4846e537177426273712802403f7ba8261b6c"
+# Names the family in the saved model_id, so the tables say which model ran.
+MODEL_FAMILY = "esm2"
 MINIMUM_SCORE = -4.0
 AMINO_ACIDS = "ACDEFGHIKLMNPQRSTVWY"
 
@@ -331,7 +333,7 @@ def run(
                     {
                         "direction": direction,
                         "population": population,
-                        "model_id": f"esmc_{name}",
+                        "model_id": f"{MODEL_FAMILY}_{name}",
                         "measurements_used": 0,
                         "n_substitutions": len(part),
                         "spearman": float(
@@ -347,7 +349,7 @@ def run(
                 {
                     "direction": direction,
                     "population": "minimum_score_discrimination",
-                    "model_id": f"esmc_{name}",
+                    "model_id": f"{MODEL_FAMILY}_{name}",
                     "measurements_used": 0,
                     "n_substitutions": len(subset),
                     "n_at_minimum": int(at_minimum.sum()),
