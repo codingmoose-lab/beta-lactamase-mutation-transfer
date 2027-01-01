@@ -17,11 +17,11 @@ authors:
   - family-names: Hossen
     given-names: Md. Jakir
     affiliation: "Multimedia University"
-    # orcid: paste Md. Jakir Hossen's ORCID here, from the Zenodo record
+    orcid: https://orcid.org/0000-0002-9978-7987
   - family-names: Mridha
     given-names: M. F.
     affiliation: "American International University-Bangladesh"
-    # orcid: paste M. F. Mridha's ORCID here, from the Zenodo record
+    orcid: https://orcid.org/0000-0001-5738-1631
   - family-names: Sharmin
     given-names: Sadia
     affiliation: "Bangladesh University of Engineering and Technology"
